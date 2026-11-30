@@ -508,6 +508,7 @@ Handler: `res://addons/godot_ai_animation/handlers/rig.gd`
 
 | op | What it does | Params |
 | --- | --- | --- |
+| `attach_to_bone_3d` | Attach a local prop to an animated 3D bone, preserving scale and instance ownership. Locked rigs require an explicitly allowed project-owned runtime. Scene edits use one Undo. | `prop_path`, `skeleton_path`, `bone_name`, `grip_offset`, `scene_file`, `allow_project_runtime`, `dry_run` |
 | `pose_save` | Capture a skeleton's pose as portable rest-relative data (inline and/or a pose file). | `skeleton_path`, `name`, `path`, `pose_dir`, `bones`, `overwrite`, `dry_run` |
 | `pose_apply` | Write a saved or inline pose onto a skeleton, with blend / mirror / reset options. | `skeleton_path`, `name`, `path`, `pose_dir`, `pose`, `blend`, `mirror`, `reset_first`, `bones`, `dry_run` |
 | `pose_blend` | Blend two poses (slerp rotations, lerp positions) into a new pose. | `from`, `to`, `factor`, `mirror`, `name`, `path`, `pose_dir`, `overwrite`, `dry_run` |
@@ -527,7 +528,12 @@ Handler: `res://addons/godot_ai_animation/handlers/rig.gd`
 
 | Param | Type | Notes |
 | --- | --- | --- |
-| `op` | string: pose_save \| pose_apply \| pose_blend \| pose_to_clip \| pose_list \| rig_get \| rig_chain \| walk_cycle \| idle_breathing \| blink \| jumping_jack \| squat \| punch \| bake_pose_sequence | Rig op to run. |
+| `op` | string: attach_to_bone_3d \| pose_save \| pose_apply \| pose_blend \| pose_to_clip \| pose_list \| rig_get \| rig_chain \| walk_cycle \| idle_breathing \| blink \| jumping_jack \| squat \| punch \| bake_pose_sequence | Rig op to run. |
+| `prop_path` | string | Scene path of the locally placed Node3D prop. |
+| `bone_name` | string | Exact Skeleton3D bone name. |
+| `scene_file` | string | Optional guard for the active res:// scene. |
+| `grip_offset` | object | Bone-local position and rotation_degrees as numeric triples. Scale is preserved. |
+| `allow_project_runtime` | boolean | Allow a versioned project-owned follower on locked rigs. Preview its path with dry_run. |
 | `roles` | object | Recipes: bone roles {"thigh_l": "B-thigh.L"}; rest auto-detect. |
 | `stride` | number | walk_cycle: leg swing deg (25); jumping_jack: spread (18). |
 | `knee_bend` | number | walk_cycle: knee bend, degrees (30). |
@@ -585,6 +591,7 @@ Required: `op`.
 ### Examples
 
 ```json
+{"bone_name":"RightHand","dry_run":true,"op":"attach_to_bone_3d","prop_path":"/Level/Flashlight","skeleton_path":"/Level/Character/Skeleton3D"}
 {"name":"wave_mid","op":"pose_save","skeleton_path":"/Main/Rig/Skeleton3D"}
 {"blend":0.5,"name":"wave_mid","op":"pose_apply","skeleton_path":"/Main/Rig/Skeleton3D"}
 {"factor":0.35,"from":"idle","name":"wave_low","op":"pose_blend","to":"wave_mid"}

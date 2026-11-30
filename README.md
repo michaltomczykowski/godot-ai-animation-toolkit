@@ -10,9 +10,9 @@
 Give your Godot AI agent animation tools in the running Godot editor. Generate
 clips, animate UI and characters, build AnimationTrees, edit existing motion,
 and inspect the results. The toolkit registers **10 tool families with
-103 operations** and creates native Godot scenes, clips, tracks, and resources.
+104 operations** and creates native Godot scenes, clips, tracks, and resources.
 
-[Download 2.0.0](https://github.com/michaltomczykowski/godot-ai-animation-toolkit/releases/tag/v2.0.0)
+[Download the latest release](https://github.com/michaltomczykowski/godot-ai-animation-toolkit/releases/latest)
 · [Try the showcase](#run-the-godot-showcase)
 · [Read the agent guide](#agent-workflow)
 · [Browse all operations](docs/op-index.md)
@@ -25,7 +25,7 @@ and inspect the results. The toolkit registers **10 tool families with
 | FX | Add camera feedback, hit flashes, counters, progress fills, sprite animation, and audio cues. |
 | Motion | Generate humanoid idle, walk, run, strafe, jump, turn, starts and stops. Set up locomotion or bake secondary motion. |
 | Sequences | Compose existing 3D clips and saved poses with timed fades and contact markers. |
-| Rigs | Build bone chains, save and apply poses, generate pose-driven clips, and bake final poses. |
+| Rigs | Mount props on 3D bones, build bone chains, save and apply poses, generate pose-driven clips, and bake final poses. |
 | Rig modifiers | Configure IK, spring bones, look-at, retarget, and twist modifiers. |
 | Graphs | Build AnimationTree state machines, blend spaces, locomotion, and layers. |
 | Editing | Retime, trim, split, merge, mirror, retarget, resample, or clean up existing tracks. |
@@ -43,7 +43,7 @@ See the [2.0.0 migration guide](docs/migration-2.0.0.md) and
 1. Use **Godot 4.7.2 stable** and install **Godot AI 4.4.2 or later stable**
    in your project. The release qualification uses Godot AI 4.4.2 on Windows
    and Linux. [Godot AI 4.4.2](https://github.com/hi-godot/godot-ai/releases/tag/v4.4.2)
-2. Download `godot-ai-animation-toolkit-2.0.0.zip` and verify it against the
+2. Download `godot-ai-animation-toolkit-<version>.zip` and verify it against the
    release SHA-256 file. Extract it into your project root so
    `addons/godot_ai_animation/plugin.cfg` sits beside the other addons under
    `addons/`.
@@ -135,6 +135,26 @@ tool may return `CUSTOM_TOOL_DISABLED` after that family is turned off.
 - Inspect existing clips with `describe` or `timeline`. For a humanoid rig,
   start with `rig_profile` and `save: false`. Check unresolved tracks,
   detected bone roles, and active AnimationTrees before you write.
+
+### Attach a prop to a bone
+
+Use `custom_animation_rig` with `op: "attach_to_bone_3d"`. Place the prop in your level and save the level before a structural attachment. Get the exact bone name with `rig_get`.
+
+```json
+{
+  "op": "attach_to_bone_3d",
+  "prop_path": "/Level/Flashlight",
+  "skeleton_path": "/Level/Character/Armature/Skeleton3D",
+  "bone_name": "RightHand",
+  "scene_file": "res://level.tscn",
+  "grip_offset": {"position": [0.02, 0, -0.04], "rotation_degrees": [0, 90, 0]},
+  "dry_run": true
+}
+```
+
+The preview reports the destination paths and whether the rig needs a project-owned follower. Run again with `dry_run: false` to attach. A writable skeleton receives a native `BoneAttachment3D`. For a locked rig, set `allow_project_runtime: true` to create or reuse `res://animation_toolkit/runtime/external_bone_follower_v1.gd`. That script runs in the editor and exported game. It keeps frozen poses aligned when the rig moves. Commit this file with the scene and keep it when removing the editor addons. Each scene references the project copy. Toolkit updates preserve it, and a changed file at that path is never overwritten. For a future runtime revision, retain v1 while any scenes still reference it.
+
+Use the returned `prop_path` to adjust the grip. One Undo restores the previous tree, local transform and owners. The shared runtime file remains on disk for other scenes. Save the scene explicitly when ready. In an inherited level, the prop must be a local addition. Existing external attachments authored by a different tool stay under their author's control.
 
 ### 3. Dry run, then author a clip
 

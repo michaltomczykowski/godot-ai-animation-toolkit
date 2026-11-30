@@ -7,10 +7,10 @@ const CHECKS := ["mcp_invocation", "valid_effect", "track_paths_types", "dry_run
 
 func _required(effect: String) -> Array:
 	var checks: Array = ["mcp_invocation", "valid_effect", "reported_errors", "source_unchanged", "typed_errors"]
-	if effect in ["scene_write", "scene_structure"]:
+	if effect in ["scene_write", "scene_structure", "scene_structure_with_runtime"]:
 		checks.append_array(["dry_run", "undo_redo", "save_reopen", "playback", "visual_review"])
 	if effect == "scene_write": checks.append("track_paths_types")
-	if effect == "file_write": checks.append_array(["dry_run", "file_effect"])
+	if effect in ["file_write", "scene_structure_with_runtime"]: checks.append_array(["dry_run", "file_effect"])
 	if effect == "render": checks.append_array(["file_effect", "visual_review"])
 	return checks
 

@@ -393,7 +393,7 @@ jobs:
           # HTTP status lines without dumping request or response bodies.
           GODOT_AI_HTTP_ACCESS_LOG: ${{ runner.os == 'Windows' && '1' || '0' }}
         run: |
-          python tools/clean_zip_install.py --source "$GITHUB_SHA" --zip dist/godot-ai-animation-toolkit-2.0.0.zip --core-root .ci/godot-ai --core-zip .ci/released-core/godot-ai-v4-plugin.zip --core-ref "${{ env.CORE_VERSION }}" --output clean-install-evidence
+          python tools/clean_zip_install.py --source "$GITHUB_SHA" --zip dist/godot-ai-animation-toolkit-2.1.0.zip --core-root .ci/godot-ai --core-zip .ci/released-core/godot-ai-v4-plugin.zip --core-ref "${{ env.CORE_VERSION }}" --output clean-install-evidence
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -412,7 +412,7 @@ jobs:
     if: >-
       github.event_name == 'push' ||
       (github.event.pull_request.head.repo.full_name == github.repository &&
-      github.head_ref == 'repair/toolkit-quality')
+      (github.head_ref == 'repair/toolkit-quality' || github.head_ref == 'feat/rig-bone-attachment-2.1.0'))
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -444,20 +444,20 @@ jobs:
               not isinstance(receipt, dict)
               or receipt.get("schema_version") != 1
               or receipt.get("tree") != tree
-              or receipt.get("operations") != 103
+              or receipt.get("operations") != 104
               or not re.fullmatch(r"[0-9a-f]{40}", str(receipt.get("source", "")))
               or not re.fullmatch(r"[0-9a-f]{64}", str(receipt.get("qualification_sha256", "")))
               or not re.fullmatch(r"[1-9][0-9]*", str(receipt.get("workflow_run", "")))
           ):
               raise SystemExit("Private operation audit receipt does not qualify this Git tree")
-          print(f"103 operations qualified in private workflow run {receipt['workflow_run']} for tree {tree}")
+          print(f"104 operations qualified in private workflow run {receipt['workflow_run']} for tree {tree}")
           PY
 
   release-gate:
     if: >-
       github.event_name == 'push' ||
       (github.event.pull_request.head.repo.full_name == github.repository &&
-      github.head_ref == 'repair/toolkit-quality')
+      (github.head_ref == 'repair/toolkit-quality' || github.head_ref == 'feat/rig-bone-attachment-2.1.0'))
     needs: [tier1, editor-suite, mcp-route, version-check, package, clean-install, dependency-controls, rendered-preview, private-release-audit]
     runs-on: ubuntu-latest
     steps:
@@ -484,7 +484,7 @@ jobs:
           name: release-package
           path: dist
       - name: Verify exact-source installation matrix
-        run: python tools/check_install_matrix.py --source "$GITHUB_SHA" --receipts release-matrix --package dist/godot-ai-animation-toolkit-2.0.0.zip.manifest.json
+        run: python tools/check_install_matrix.py --source "$GITHUB_SHA" --receipts release-matrix --package dist/godot-ai-animation-toolkit-2.1.0.zip.manifest.json
 
   release:
     if: startsWith(github.ref, 'refs/tags/v')
@@ -510,4 +510,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           archive="dist/godot-ai-animation-toolkit-${GITHUB_REF_NAME#v}.zip"
-          gh release create "$GITHUB_REF_NAME" "$archive" "$archive.manifest.json" "$archive.sha256" --verify-tag --draft --title "$GITHUB_REF_NAME" --notes-file docs/releases/2.0.0.md
+          gh release create "$GITHUB_REF_NAME" "$archive" "$archive.manifest.json" "$archive.sha256" --verify-tag --draft --title "$GITHUB_REF_NAME" --notes-file docs/releases/2.1.0.md

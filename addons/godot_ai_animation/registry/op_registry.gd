@@ -179,6 +179,7 @@ static func operation_effect_kind(family_name: String, op: String) -> String:
 	if family_name == FAMILY_RIG:
 		if op in ["pose_list", "rig_get"]: return "read"
 		if op in ["pose_save", "pose_blend"]: return "file_write"
+		if op == "attach_to_bone_3d": return "scene_structure_with_runtime"
 		if op in ["pose_apply", "rig_chain"]: return "scene_structure"
 	return "scene_write"
 
@@ -1550,7 +1551,7 @@ static func _library_ops() -> Array:
 
 static func _rig_description() -> String:
 	return (
-		"Rig authoring: bones (rig_chain), poses (pose_save/pose_apply/pose_blend/"
+		"Rig authoring: bone chains (rig_chain), prop mounting (attach_to_bone_3d), poses (pose_save/pose_apply/pose_blend/"
 		+ "pose_to_clip/pose_list), rig dumps (rig_get) and procedural recipes "
 		+ "(walk_cycle, idle_breathing, blink, jumping_jack, squat, punch, "
 		+ "bake_pose_sequence). Torso twist/lean is distributed over the detected "
@@ -1575,9 +1576,14 @@ static func _rig_schema() -> Dictionary:
 		"properties": {
 			"op": {
 				"type": "string",
-				"enum": ["pose_save", "pose_apply", "pose_blend", "pose_to_clip", "pose_list", "rig_get", "rig_chain", "ik_setup", "spring_setup", "look_at_setup", "retarget_setup", "twist_setup", "walk_cycle", "idle_breathing", "blink", "jumping_jack", "squat", "punch", "bake_pose_sequence"],
+				"enum": ["attach_to_bone_3d", "pose_save", "pose_apply", "pose_blend", "pose_to_clip", "pose_list", "rig_get", "rig_chain", "ik_setup", "spring_setup", "look_at_setup", "retarget_setup", "twist_setup", "walk_cycle", "idle_breathing", "blink", "jumping_jack", "squat", "punch", "bake_pose_sequence"],
 				"description": "Rig op to run.",
 			},
+			"prop_path": {"type": "string", "description": "Scene path of the locally placed Node3D prop."},
+			"bone_name": {"type": "string", "description": "Exact Skeleton3D bone name."},
+			"scene_file": {"type": "string", "description": "Optional guard for the active res:// scene."},
+			"grip_offset": {"type": "object", "description": "Bone-local position and rotation_degrees as numeric triples. Scale is preserved."},
+			"allow_project_runtime": {"type": "boolean", "description": "Allow a versioned project-owned follower on locked rigs. Preview its path with dry_run."},
 			"roles": {
 				"type": "object",
 				"description": "Recipes: bone roles {\"thigh_l\": \"B-thigh.L\"}; rest auto-detect.",
@@ -1766,6 +1772,12 @@ static func _schema_for(schema: Dictionary, ops: Array) -> Dictionary:
 
 static func _rig_ops() -> Array:
 	return _with_dry_run([
+		{
+			"name": "attach_to_bone_3d",
+			"summary": "Attach a local prop to an animated 3D bone, preserving scale and instance ownership. Locked rigs require an explicitly allowed project-owned runtime. Scene edits use one Undo.",
+			"params": ["prop_path", "skeleton_path", "bone_name", "grip_offset", "scene_file", "allow_project_runtime"],
+			"example": {"op": "attach_to_bone_3d", "prop_path": "/Level/Flashlight", "skeleton_path": "/Level/Character/Skeleton3D", "bone_name": "RightHand", "dry_run": true},
+		},
 		{
 			"name": "pose_save",
 			"summary": "Capture a skeleton's pose as portable rest-relative data (inline and/or a pose file).",

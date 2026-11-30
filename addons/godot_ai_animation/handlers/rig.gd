@@ -8,6 +8,7 @@ extends "res://addons/godot_ai_animation/handlers/bone_animation.gd"
 ## clips are ordinary 3D transform tracks (`Skeleton3D:bone`) or 2D value tracks
 ## (`Skeleton2D/Bone:rotation`), so every existing toolkit op works on them.
 
+const BoneAttachment := preload("res://addons/godot_ai_animation/utils/bone_attachment.gd")
 const PoseMath := preload("res://addons/godot_ai_animation/spec/pose_math.gd")
 const PoseSolver := preload("res://addons/godot_ai_animation/spec/pose_solver.gd")
 const SpineTwist := preload("res://addons/godot_ai_animation/spec/spine_twist.gd")
@@ -57,6 +58,8 @@ func _dispatch(params: Dictionary, ctx = null) -> Dictionary:
 		return ErrorCodes.make(ErrorCodes.VALUE_OUT_OF_RANGE,
 			"Unknown op '%s'. Valid: %s" % [op, ", ".join(OpRegistry.op_names(family_name))])
 	match op:
+		"attach_to_bone_3d":
+			return BoneAttachment.new(ToolContext.undo_redo).attach_to_bone_3d(params)
 		"pose_save":
 			return rig_pose_save(params)
 		"pose_apply":

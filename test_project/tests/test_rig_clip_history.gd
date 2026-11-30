@@ -273,7 +273,7 @@ func test_missing_library_history() -> void: _matrix("missing_library")
 func test_instanced_history() -> void: _matrix("instanced")
 func test_editable_history() -> void: _matrix("editable")
 func test_registry_writers_covered() -> void:
-	var excluded := ["pose_apply", "pose_blend", "pose_save", "pose_list", "rig_get", "rig_chain"]
+	var excluded := ["attach_to_bone_3d", "pose_apply", "pose_blend", "pose_save", "pose_list", "rig_get", "rig_chain"]
 	var names := Ops.op_names("animation_rig").filter(func(name): return not excluded.has(name))
 	var expected := WRITERS.duplicate()
 	names.sort()

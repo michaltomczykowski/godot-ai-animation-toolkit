@@ -12750,6 +12750,105 @@
       },
       "checks": {
         "dry_run": {
+          "evidence_refs": [],
+          "reason": "Collect and verify evidence for the v2.1 attachment candidate.",
+          "status": "pending"
+        },
+        "file_effect": {
+          "evidence_refs": [],
+          "reason": "Verify explicitly allowed creation, reuse and preservation of the standalone runtime file.",
+          "status": "pending"
+        },
+        "mcp_invocation": {
+          "evidence_refs": [],
+          "reason": "Collect and verify evidence for the v2.1 attachment candidate.",
+          "status": "pending"
+        },
+        "playback": {
+          "evidence_refs": [],
+          "reason": "Collect and verify evidence for the v2.1 attachment candidate.",
+          "status": "pending"
+        },
+        "reported_errors": {
+          "evidence_refs": [],
+          "reason": "Collect and verify evidence for the v2.1 attachment candidate.",
+          "status": "pending"
+        },
+        "save_reopen": {
+          "evidence_refs": [],
+          "reason": "Collect and verify evidence for the v2.1 attachment candidate.",
+          "status": "pending"
+        },
+        "source_unchanged": {
+          "evidence_refs": [],
+          "reason": "Collect and verify evidence for the v2.1 attachment candidate.",
+          "status": "pending"
+        },
+        "track_paths_types": {
+          "evidence_refs": [],
+          "reason": "scene_structure operation does not require track_paths_types; fixture/data correctness is verified under applicable checks.",
+          "status": "not_applicable"
+        },
+        "typed_errors": {
+          "evidence_refs": [],
+          "reason": "Collect and verify evidence for the v2.1 attachment candidate.",
+          "status": "pending"
+        },
+        "undo_redo": {
+          "evidence_refs": [],
+          "reason": "Collect and verify evidence for the v2.1 attachment candidate.",
+          "status": "pending"
+        },
+        "valid_effect": {
+          "evidence_refs": [],
+          "reason": "Collect and verify evidence for the v2.1 attachment candidate.",
+          "status": "pending"
+        },
+        "visual_review": {
+          "evidence_refs": [],
+          "reason": "Collect and verify evidence for the v2.1 attachment candidate.",
+          "status": "pending"
+        }
+      },
+      "claimed_effect": "Attach a local prop to an animated 3D bone, preserving scale and instance ownership. Locked rigs require an explicitly allowed project-owned runtime. Scene edits use one Undo.",
+      "effect_kind": "scene_structure_with_runtime",
+      "evidence": [],
+      "evidence_records": {},
+      "example": {
+        "bone_name": "RightHand",
+        "dry_run": true,
+        "op": "attach_to_bone_3d",
+        "prop_path": "/Level/Flashlight",
+        "skeleton_path": "/Level/Character/Skeleton3D"
+      },
+      "family": "animation_rig",
+      "family_batch_undoable": false,
+      "handler": "res://addons/godot_ai_animation/handlers/rig.gd",
+      "historical_checks": {},
+      "historical_status": "partial",
+      "key": "animation_rig.attach_to_bone_3d",
+      "op": "attach_to_bone_3d",
+      "platforms": {
+        "linux": "pending",
+        "windows": "pending"
+      },
+      "promoted": true,
+      "qualification": "pending",
+      "requires_writable": true,
+      "review_policy": {
+        "independent_assessment_required": true
+      },
+      "status": "partial"
+    },
+    {
+      "advertised": true,
+      "availability": {
+        "limitations": [],
+        "reason": "",
+        "status": "supported"
+      },
+      "checks": {
+        "dry_run": {
           "evidence_refs": [
             "history_matrix"
           ],

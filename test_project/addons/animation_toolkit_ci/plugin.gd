@@ -230,7 +230,12 @@ func _discover_suites() -> Dictionary:
 			else:
 				var instance = script.new()
 				if instance.has_method("suite_name") and instance.has_method("suite_setup"):
-					suites.append(instance)
+					# Structural attachment deliberately refuses a dirty scene. Run its
+					# history tests on the fresh scene before the other suites edit it.
+					if instance.suite_name() == "animation_rig_bone_attachment":
+						suites.push_front(instance)
+					else:
+						suites.append(instance)
 				else:
 					errors.append("%s has no suite_name/suite_setup" % path)
 		file_name = dir.get_next()
