@@ -35,5 +35,9 @@ func _check() -> void:
 	if not lamp.global_transform.is_equal_approx(frozen): failures.append("frozen rig motion")
 	if DirAccess.dir_exists_absolute("res://addons"): failures.append("stock fixture contains addons")
 	if level.is_editable_instance(level.get_node("Character")): failures.append("character unlocked")
-	print("BONE_ATTACHMENT_STOCK=" + JSON.stringify({"failures": failures, "samples": sampled.size(), "frozen": true}))
+	var inputs := {}
+	for path in ["level.tscn", "repair_sequence_fixture.tscn", "animation_toolkit/runtime/external_bone_follower_v1.gd", "tools/check_bone_attachment_playback.gd"]:
+		inputs[path] = FileAccess.get_sha256("res://" + path)
+	print("BONE_ATTACHMENT_STOCK=" + JSON.stringify({"failures": failures, "samples": sampled.size(), "frozen": true,
+			"source_scene": OS.get_cmdline_user_args()[0], "inputs": inputs}))
 	quit(0 if failures.is_empty() else 1)
