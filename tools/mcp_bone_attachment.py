@@ -6,13 +6,11 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
-import sys
 import tempfile
 import uuid
 
-from fastmcp import Client
-from fastmcp.client.transports import StdioTransport
 from mcp_presets_audit import call
+from mcp_rig_modifier_ui_history import connected_editor
 from operation_case_collector import record_native_result, record_snapshot_result
 from operation_bone_attachment_checks import HISTORY_TEST, REFUSAL_TEST, SUITE
 
@@ -43,13 +41,9 @@ async def verify(args):
     params = {"op": "attach_to_bone_3d", "prop_path": "/Level/Lamp",
               "skeleton_path": "/Level/Character/Skeleton3D", "bone_name": "Root",
               "grip_offset": {"position": [0.1, 0.25, -0.2]}, "scene_file": path}
-    transport = StdioTransport(sys.executable, ["-m", "godot_ai", "attach", "--port", str(args.port),
-        "--ws-port", str(args.ws_port)], cwd=str(args.core_root), keep_alive=False)
-    async with Client(transport) as client:
-        sessions = (await call(client, "session_manage", {"op": "list"}))["sessions"]
-        if len(sessions) != 1:
-            raise ValueError("Qualification requires an isolated editor session")
-        await client.call_tool("session_activate", {"session_id": sessions[0]["session_id"]})
+    connection = argparse.Namespace(project_root=project, core_root=args.core_root, port=args.port,
+                                    ws_port=args.ws_port)
+    async with connected_editor(connection) as (client, _):
         opened = await call(client, "scene_open", {"path": path})
         if opened.get("error"):
             raise ValueError(opened)

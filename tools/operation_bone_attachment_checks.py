@@ -31,7 +31,8 @@ def verify(native, context, public, support, snapshots, test_begins):
 
     require(native["driver"] == driver, "native run is from another driver")
     command = native["command"]
-    require(len(command) == 8 and pathlib.Path(command[0]).name == pathlib.Path(context["engine_command"]).name
+    engine_path = pathlib.PureWindowsPath if context["platform"] == "windows" else pathlib.PurePosixPath
+    require(len(command) == 8 and engine_path(command[0]) == engine_path(context["engine_command"])
             and command[1:3] == ["--headless", "--path"]
             and command[4:] == ["--script", "res://" + CHECKER, "--", scene], "stock command differs")
     matches = [s for s in related(snapshots) if s.get("validator") == "bone_attachment_v1"
@@ -52,7 +53,8 @@ def verify(native, context, public, support, snapshots, test_begins):
             "requests do not describe the same prop, bone, offset and scene")
     require(preview["response"].get("would_change") is True and preview["response"].get("changed") is False
             and preview["response"].get("runtime_file_planned") is (disk["before"]["runtime"] is None)
-            and denial["response"].get("error"), "dry run or missing-consent refusal differs")
+            and denial["response"].get("error", "").startswith("INVALID_PARAMS:")
+            and "allow_project_runtime" in denial["response"]["error"], "dry run or missing-consent refusal differs")
     require(write["response"].get("changed") is True and write["response"].get("external") is True
             and write["response"].get("runtime_file_created") is (disk["before"]["runtime"] is None)
             and write["response"].get("runtime_path") == "res://" + RUNTIME
