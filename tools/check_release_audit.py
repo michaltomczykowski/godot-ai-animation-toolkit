@@ -20,7 +20,7 @@ OPERATION_NAMES = {
     'animation_library': 'template_save template_apply template_list template_delete spec_export spec_import spec_apply'.split(),
     'animation_motion': 'walk_cycle run_cycle idle_cycle cycle character_setup secondary_motion jump turn_cycle strafe_cycle walk_start walk_stop'.split(),
     'animation_presets': 'pulse bounce orbit sweep drift spin float stagger showcase'.split(),
-    'animation_rig': 'pose_save pose_apply pose_blend pose_to_clip pose_list rig_get rig_chain walk_cycle idle_breathing blink jumping_jack squat punch bake_pose_sequence'.split(),
+    'animation_rig': 'pose_save pose_apply pose_blend pose_to_clip pose_list rig_get rig_chain attach_to_bone_3d walk_cycle idle_breathing blink jumping_jack squat punch bake_pose_sequence'.split(),
     'animation_rig_modifiers': 'ik_setup spring_setup look_at_setup retarget_setup twist_setup'.split(),
     'animation_sequence': 'compose'.split(),
 }
@@ -53,6 +53,7 @@ def expected_effect(key):
     if family == "animation_rig":
         if op in {"pose_list", "rig_get"}: return "read"
         if op in {"pose_save", "pose_blend"}: return "file_write"
+        if op == "attach_to_bone_3d": return "scene_structure_with_runtime"
         if op in {"pose_apply", "rig_chain"}: return "scene_structure"
     return "scene_write"
 
@@ -136,11 +137,11 @@ def operation_binding_errors(evidence, key, check_name, receipt_dir):
 
 def required_checks(effect):
     required = {"mcp_invocation", "valid_effect", "reported_errors", "source_unchanged", "typed_errors"}
-    if effect in {"scene_write", "scene_structure"}:
+    if effect in {"scene_write", "scene_structure", "scene_structure_with_runtime"}:
         required |= {"dry_run", "undo_redo", "save_reopen", "playback", "visual_review"}
     if effect == "scene_write":
         required.add("track_paths_types")
-    if effect == "file_write":
+    if effect in {"file_write", "scene_structure_with_runtime"}:
         required |= {"dry_run", "file_effect"}
     if effect == "render":
         required |= {"file_effect", "visual_review"}
@@ -153,8 +154,8 @@ def validate_inventory(doc):
         return ["inventory schema_version must be 2"]
     rows = doc.get("operations", [])
     keys = [r.get("key") for r in rows]
-    if set(keys) != EXPECTED_OPERATIONS or len(rows) != 103 or len(set(keys)) != len(keys):
-        errors.append("inventory must preserve 103 distinct operation rows")
+    if set(keys) != EXPECTED_OPERATIONS or len(rows) != 104 or len(set(keys)) != len(keys):
+        errors.append("inventory must preserve 104 distinct operation rows")
     for row in rows:
         key = row.get("key", "<missing>")
         if key != row.get("family", "") + "." + row.get("op", ""):
@@ -167,7 +168,7 @@ def validate_inventory(doc):
         if row.get("advertised") != (availability.get("status") == "supported"):
             errors.append(f"{key}: unsupported advertising")
         effect = row.get("effect_kind")
-        if effect not in {"scene_write", "scene_structure", "file_write", "read", "render"}:
+        if effect not in {"scene_write", "scene_structure", "scene_structure_with_runtime", "file_write", "read", "render"}:
             errors.append(f"{key}: invalid effect_kind")
         if key not in EXPECTED_OPERATIONS or effect != expected_effect(key):
             errors.append(f"{key}: effect classification differs from operation contract")
@@ -340,12 +341,12 @@ def main():
         return 1
     pending = [r["key"] for r in doc["operations"] if r["status"] != "verified"]
     if args.inventory_only:
-        print(f"OPERATION_INVENTORY_OK: 103 rows, {len(pending)} historical partial, candidate qualification pending")
+        print(f"OPERATION_INVENTORY_OK: 104 rows, {len(pending)} historical partial, candidate qualification pending")
     else:
         if args.qualified_output:
             args.qualified_output.parent.mkdir(parents=True, exist_ok=True)
             args.qualified_output.write_text(json.dumps(qualified_audit(doc, receipt, source), indent=2) + "\n", encoding="utf-8")
-        print("RELEASE_AUDIT_PASS: 103 candidate operations verified against source " + source)
+        print("RELEASE_AUDIT_PASS: 104 candidate operations verified against source " + source)
     return 0
 
 

@@ -9,7 +9,7 @@ DUMMY_MODEL = 'test_project/models/human_dummy/HumanCharacterDummy_F.fbx'
 BINARY_FIXTURES = frozenset((DUMMY_MODEL, 'test_project/tests/fixtures/sheet.png',
                             'test_project/tests/fixtures/cue.wav'))
 SCOPES = ('addons/godot_ai_animation', 'tools', 'test_project/tests',
-          'test_project/tools', *SCENE_FIXTURES, DUMMY_MODEL)
+          'test_project/tools', 'test_project/repair_sequence_fixture.tscn', *SCENE_FIXTURES, DUMMY_MODEL)
 SOURCE_SUFFIXES = frozenset(('.gd', '.py', '.json', '.tscn', '.tres', '.cfg', '.godot'))
 
 

@@ -265,7 +265,7 @@ func test_editable_pose_history() -> void: _matrix("editable")
 func test_registry_contract_categories() -> void:
 	var names: Array = Ops.op_names("animation_rig")
 	names.sort()
-	var expected := ["pose_apply", "pose_blend", "pose_save", "pose_list", "rig_get", "rig_chain", "pose_to_clip", "walk_cycle", "idle_breathing", "blink", "jumping_jack", "squat", "punch", "bake_pose_sequence"]
+	var expected := ["attach_to_bone_3d", "pose_apply", "pose_blend", "pose_save", "pose_list", "rig_get", "rig_chain", "pose_to_clip", "walk_cycle", "idle_breathing", "blink", "jumping_jack", "squat", "punch", "bake_pose_sequence"]
 	expected.sort()
 	assert_eq(names, expected, "all rig contracts classified; clip matrix is next")
 	names = Ops.op_names("animation_rig_modifiers")

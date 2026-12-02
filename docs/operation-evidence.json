@@ -16318,6 +16318,82 @@
         "human_approvals": "Preserved verbatim in historical narrative; no additional human approval inferred."
       },
       "qualification": "pending"
+    },
+    "animation_rig.attach_to_bone_3d": {
+      "effect_kind": "scene_structure_with_runtime",
+      "checks": {
+        "mcp_invocation": {
+          "status": "pending",
+          "evidence_refs": [],
+          "reason": "Collect and verify evidence for the v2.1 attachment candidate."
+        },
+        "valid_effect": {
+          "status": "pending",
+          "evidence_refs": [],
+          "reason": "Collect and verify evidence for the v2.1 attachment candidate."
+        },
+        "track_paths_types": {
+          "status": "not_applicable",
+          "evidence_refs": [],
+          "reason": "scene_structure operation does not require track_paths_types; fixture/data correctness is verified under applicable checks."
+        },
+        "dry_run": {
+          "status": "pending",
+          "evidence_refs": [],
+          "reason": "Collect and verify evidence for the v2.1 attachment candidate."
+        },
+        "undo_redo": {
+          "status": "pending",
+          "evidence_refs": [],
+          "reason": "Collect and verify evidence for the v2.1 attachment candidate."
+        },
+        "save_reopen": {
+          "status": "pending",
+          "evidence_refs": [],
+          "reason": "Collect and verify evidence for the v2.1 attachment candidate."
+        },
+        "playback": {
+          "status": "pending",
+          "evidence_refs": [],
+          "reason": "Collect and verify evidence for the v2.1 attachment candidate."
+        },
+        "visual_review": {
+          "status": "pending",
+          "evidence_refs": [],
+          "reason": "Collect and verify evidence for the v2.1 attachment candidate."
+        },
+        "reported_errors": {
+          "status": "pending",
+          "evidence_refs": [],
+          "reason": "Collect and verify evidence for the v2.1 attachment candidate."
+        },
+        "source_unchanged": {
+          "status": "pending",
+          "evidence_refs": [],
+          "reason": "Collect and verify evidence for the v2.1 attachment candidate."
+        },
+        "typed_errors": {
+          "status": "pending",
+          "evidence_refs": [],
+          "reason": "Collect and verify evidence for the v2.1 attachment candidate."
+        },
+        "file_effect": {
+          "status": "pending",
+          "evidence_refs": [],
+          "reason": "Verify explicitly allowed creation, reuse and preservation of the standalone runtime file."
+        }
+      },
+      "evidence_records": {},
+      "review_policy": {
+        "independent_assessment_required": true
+      },
+      "platforms": {
+        "windows": "pending",
+        "linux": "pending"
+      },
+      "evidence": [],
+      "historical_status": "partial",
+      "historical_checks": {}
     }
   }
 }

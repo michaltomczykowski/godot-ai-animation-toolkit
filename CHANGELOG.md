@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.0
+
+Mount a locally placed 3D prop on an animated bone through the rig family. See the [2.1.0 release notes](docs/releases/2.1.0.md) for the locked-rig runtime and scene ownership contract.
+
 ## 1.13.0 - gaits scale by the Froude number, and an audit of phase 18
 
 Phase 18. The phase where the question is not "does it work" but "how would we

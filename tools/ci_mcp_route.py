@@ -1113,6 +1113,17 @@ def run(args: argparse.Namespace) -> int:
             if selection.returncode:
                 print(selection.stderr, flush=True)
                 return 1
+        bone_command = [
+            sys.executable, str(Path(__file__).with_name("mcp_bone_attachment.py")),
+            "--project", str(args.project), "--core-root", str(args.core_root),
+            "--port", str(args.port), "--ws-port", str(args.ws_port),
+            "--godot", godot_executable(args.godot),
+        ]
+        bone = subprocess.run(bone_command, capture_output=True, text=True, timeout=90)
+        print(bone.stdout, flush=True)
+        if bone.returncode:
+            print("MCP_CI_FAIL=bone_attachment", bone.stderr, flush=True)
+            return 1
         if not motion_gate(args):
             print(tail(log_path))
             return 1
@@ -1278,7 +1289,7 @@ def main() -> int:
     parser.add_argument("--existing", action="store_true", help="Probe an already-running editor")
     parser.add_argument("--install-selection", action="store_true", help="Probe clean-install companion family selection")
     parser.add_argument("--case-output-dir", type=Path, help="New directory for source-bound raw public calls and operation cases")
-    parser.add_argument("--require-all-public-operations", action="store_true", help="Fail if the actual trace lacks any of103 successful operation choices")
+    parser.add_argument("--require-all-public-operations", action="store_true", help="Fail if the actual trace lacks any of 104 successful operation choices")
     args = parser.parse_args()
     args.core_root = args.core_root.resolve()
     args.project = args.project.resolve()

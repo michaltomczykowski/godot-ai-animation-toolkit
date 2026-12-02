@@ -33,7 +33,8 @@ class Collector(unittest.TestCase):
         self.assertEqual(report['successful_public_operations'],['animation_fx.shake'])
         self.assertEqual(report['cases'][0]['checks'],{'mcp_invocation':'pass'})
         self.assertNotIn('valid_effect',report['cases'][0]['checks'])
-        self.assertEqual(len(report['missing_successful_public_operations']),102)
+        self.assertEqual(set(report['missing_successful_public_operations']),
+                         c.EXPECTED_OPERATIONS - {'animation_fx.shake'})
     def test_dry_refusal_and_generic_empty_success_do_not_qualify(self):
         for params,response in [({'op':'shake','dry_run':True},{'dry_run':True}),
                                 ({'op':'shake'},{'error':'VALUE_OUT_OF_RANGE: nope'}),

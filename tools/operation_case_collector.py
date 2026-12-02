@@ -186,7 +186,7 @@ def record_native_result(operation, scene, command, completed):
 
 def record_snapshot_result(validator,row):
     if not os.environ.get('TOOLKIT_OPERATION_CONTEXT') and not os.environ.get('TOOLKIT_OPERATION_TRACE_DIR'):return
-    if validator in ("idle_turn_physical_v1","transition_physical_v1"):
+    if validator in ("idle_turn_physical_v1","transition_physical_v1","bone_attachment_v1"):
         return _emit("operation_snapshot_assertions", {"operation":row["operation"],"validator":validator,"row":row,"route":"public_godot_ai"})
     if validator=="pose_blend_refusal_v1":
         from operation_pose_blend_refusal_checks import derive
@@ -476,6 +476,10 @@ def collect(context_path, traces, root, preview_report=None):
     for event in native_events:
         if event.get('operation') not in EXPECTED_OPERATIONS or event.get('route') != 'native_godot':
             raise ValueError('invalid native operation or route')
+        if event['operation'] == 'animation_rig.attach_to_bone_3d':
+            from operation_bone_attachment_checks import verify
+            cases.append(verify(event, context, public_events, support_events, snapshot_events, test_begins))
+            continue
         if any(script in event.get('command', []) for script in ('res://tools/check_rig_modifier_history.gd','res://tools/check_motion_sequence_history.gd')):
             # Joined below to exact inner history case/state hashes, not public-call totals.
             continue
@@ -513,6 +517,10 @@ def collect(context_path, traces, root, preview_report=None):
                       'raw_event_id':event['id'],'scene':event['scene'],'failures':failures,
                       'limits':'Source-specific native playback checks only; additional FX paths/types when applicable. Native audio playing is an event, not audible-output or visual approval.'})
     for event in snapshot_events:
+        if event.get('validator') == 'bone_attachment_v1':
+            if not any(n['id'] == event['row'].get('native_case_id') and n['operation'] == event['operation'] for n in native_events):
+                raise ValueError('Attachment snapshot lacks its stock playback run')
+            continue
         if event.get('validator')=='motion_saved_file_v1':
             continue
         if event.get('validator')=='motion_saved_audit_v1':

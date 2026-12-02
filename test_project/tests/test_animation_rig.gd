@@ -2715,8 +2715,8 @@ func test_registry_matches_rig_schema() -> void:
 				assert_true(info.schema.properties.has(param),
 					"%s declares param %s" % [descriptor.name, param])
 		total += op_enum.size()
-	assert_eq(total, 19, "the two families together list every rig op")
-	assert_eq(enums[0].size(), 14, "the rig half keeps the 14 non-modifier ops")
+	assert_eq(total, 20, "the two families together list every rig op")
+	assert_eq(enums[0].size(), 15, "the rig half keeps the 15 non-modifier ops")
 	assert_eq(enums[1].size(), 5, "the modifier half holds the five setups")
 	for op_name in enums[1]:
 		assert_false(enums[0].has(op_name), "%s is not advertised by both halves" % op_name)

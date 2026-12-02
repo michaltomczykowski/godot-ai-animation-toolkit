@@ -8,6 +8,7 @@ extends RefCounted
 ## a local copy means the addon never preloads core scripts for error plumbing.
 
 const INVALID_PARAMS := "INVALID_PARAMS"
+const EDITED_SCENE_MISMATCH := "EDITED_SCENE_MISMATCH"
 const EDITOR_NOT_READY := "EDITOR_NOT_READY"
 const NODE_NOT_FOUND := "NODE_NOT_FOUND"
 const PROPERTY_NOT_ON_CLASS := "PROPERTY_NOT_ON_CLASS"

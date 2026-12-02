@@ -474,7 +474,7 @@ def main():
                    args.modifier_cases, args.modifier_visual)
     with args.output.open('x', encoding='utf-8') as stream:
         json.dump(result, stream, indent=2)
-    print(f"CASE_LEDGER_ADMITTED cells={len(result['cells'])} operations=103 "
+    print(f"CASE_LEDGER_ADMITTED cells={len(result['cells'])} operations={len(result['cells'][0]['operations'])} "
           f"production_blobs_equal={result['production_blobs_equal']} qualification=pending")
 
 
